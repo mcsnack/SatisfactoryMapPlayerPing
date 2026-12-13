@@ -30,3 +30,8 @@ Inspect the installed game's cooked assets for `Widget_Map` and its referenced w
 - the map image's brush/material and any geometry or coordinate helper calls.
 
 Only after identifying the actual click receiver and coordinate conversion should we implement a hook. Do not write a speculative hook against `BPW_MapMenu`.
+
+
+## Additional finding: native coordinate readout
+
+The in-game map documentation confirms that the UI displays horizontal X/Y meter coordinates under the mouse cursor and can briefly display a map ping when coordinates are entered. This strongly suggests an existing cursor-to-map coordinate conversion worth reusing. It does not yet identify the widget or prove that the coordinate-entry ping is the replicated attention-ping actor. See `docs/STEP_3_NATIVE_COORDINATE_READOUT.md` for the revised investigation path.
