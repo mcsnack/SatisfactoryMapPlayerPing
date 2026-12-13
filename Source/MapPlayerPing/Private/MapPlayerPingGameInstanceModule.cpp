@@ -3,6 +3,16 @@
 #include "MapPlayerPingInputProcessor.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Engine/Engine.h"
+#include "Logging/LogMacros.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogMapPlayerPingModule, Log, All);
+
+UMapPlayerPingGameInstanceModule::UMapPlayerPingGameInstanceModule()
+{
+	// SML discovers C++ root modules through this flag. Without it, the
+	// module class exists but is never bootstrapped automatically.
+	bRootModule = true;
+}
 
 void UMapPlayerPingGameInstanceModule::DispatchLifecycleEvent(const ELifecyclePhase Phase)
 {
@@ -23,7 +33,14 @@ void UMapPlayerPingGameInstanceModule::RegisterInputProcessor()
 	}
 
 	InputProcessor = MakeShared<FMapPlayerPingInputProcessor>();
-	FSlateApplication::Get().RegisterInputPreProcessor(InputProcessor, 0);
+	if (!FSlateApplication::Get().RegisterInputPreProcessor(InputProcessor, 0))
+	{
+		UE_LOG(LogMapPlayerPingModule, Warning, TEXT("Could not register the map ping input processor."));
+		InputProcessor.Reset();
+		return;
+	}
+
+	UE_LOG(LogMapPlayerPingModule, Log, TEXT("Map ping input observer registered."));
 }
 
 void UMapPlayerPingGameInstanceModule::UnregisterInputProcessor()
