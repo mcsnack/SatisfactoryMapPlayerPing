@@ -1,0 +1,29 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "0.1.0",
+    "SemVersion": "0.1.0",
+    "GameVersion": ">=520140",
+    "FriendlyName": "Map Player Ping",
+    "Description": "Restore Alt + left-click attention pings on the in-game map.",
+    "Category": "Gameplay",
+    "CreatedBy": "mcsnack",
+    "CanContainContent": true,
+    "IsBetaVersion": true,
+    "IsExperimentalVersion": true,
+    "BuiltInInitialFeatureState": "Active",
+    "Plugins": [
+        {
+            "Name": "SML",
+            "Enabled": true,
+            "SemVersion": "^3.12.1"
+        }
+    ],
+    "Modules": [
+        {
+            "Name": "MapPlayerPing",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}
