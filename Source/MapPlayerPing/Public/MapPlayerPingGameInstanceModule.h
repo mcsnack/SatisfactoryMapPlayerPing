@@ -13,6 +13,8 @@ class MAPPLAYERPING_API UMapPlayerPingGameInstanceModule : public UGameInstanceM
 	GENERATED_BODY()
 
 public:
+	UMapPlayerPingGameInstanceModule();
+
 	virtual void DispatchLifecycleEvent(ELifecyclePhase Phase) override;
 	virtual void BeginDestroy() override;
 
