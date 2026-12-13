@@ -3,6 +3,7 @@
 #include "FGMapWidget.h"
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
+#include "InputCoreTypes.h"
 #include "Logging/LogMacros.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogMapPlayerPingInput, Log, All);
